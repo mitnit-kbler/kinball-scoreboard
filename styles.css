@@ -1,39 +1,84 @@
+/* ========================================
+   基本設定
+======================================== */
+
+:root {
+    --outer-padding: 2px;
+    --panel-gap: 4px;
+    --score-width: 96cqw;
+    --score-height: 95cqh;
+    --score-stretch: 1.2;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+}
 
 body {
-    font-family: Tahoma, Arial, sans-serif;
-    background-color: #f0f0f0;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;
+    width: 100%;
     height: 100vh;
+    height: 100dvh;
     margin: 0;
+    padding: var(--outer-padding);
+    background-color: #f0f0f0;
+    font-family: Tahoma, Arial, sans-serif;
+    display: grid;
+    grid-template-rows: minmax(0, 1fr) auto;
+    gap: var(--panel-gap);
+    overflow: hidden;
 }
+
+
+/* ========================================
+   スコアボード全体
+======================================== */
 
 .scoreboard {
-    display: flex;
-    justify-content: space-around;
-    width: 90%;
-    background-color: #fff;
-	padding: 20px;
-    border-radius: 10px;
-    box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
-    margin-bottom: 20px;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--panel-gap);
+    width: 100%;
+    height: 100%;
+    min-height: 0;
+    margin: 0;
+    padding: 0;
 }
 
+
+/* ========================================
+   各チームの表示領域
+======================================== */
+
 .team {
+    display: grid;
+    grid-template-rows: auto minmax(0, 1fr);
+    width: 100%;
+    min-width: 0;
+    min-height: 0;
+    padding: 2px;
     text-align: center;
-    width: 30%;
-	padding: 10px;
-    cursor: pointer; /* Make the score area clickable */
+    cursor: pointer;
+    user-select: none;
+    overflow: hidden;
+    container-type: size;
 }
 
 #team-pink {
     background-color: pink;
+    color: black;
 }
 
 #team-grey {
     background-color: rgb(170, 170, 170);
+    color: black;
 }
 
 #team-black {
@@ -41,51 +86,99 @@ body {
     color: white;
 }
 
-#team-pink p, #team-grey p, #team-black p {
-    font-size: 32vw;
-    margin: 0;
-    line-height: 0.75;
-    font-family: 'Arial Narrow', Tahoma, Arial, sans-serif;
-    font-weight: bold;
-    letter-spacing: -0.05em;
-    transform: scaleY(1.4);
-}
+
+/* ========================================
+   チーム名
+======================================== */
 
 .team h2 {
-    font-size: calc(4.5vh);
-    margin-bottom: 5px;
+    font-size: min(4.5vh, 12cqw);
+    font-weight: bold;
+    line-height: 1.1;
+    margin: 0;
+    padding: 4px 0;
 }
+
+
+/* ========================================
+   得点表示
+======================================== */
+
+.team p {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 100%;
+    min-width: 0;
+    min-height: 0;
+
+    margin: 0;
+    padding: 0;
+
+    font-family: 'Arial Narrow', Tahoma, Arial, sans-serif;
+    font-size: min(var(--score-width), var(--score-height));
+    font-weight: bold;
+    font-variant-numeric: tabular-nums;
+
+    line-height: 1;
+    letter-spacing: -0.05em;
+    white-space: nowrap;
+
+    transform: scaleY(var(--score-stretch));
+    transform-origin: center;
+}
+
+
+/* ========================================
+   操作ボタンの配置
+======================================== */
 
 .button-container {
     display: flex;
-    justify-content: space-around;
-    width: 50%;
-    margin-top: 20px;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    width: 100%;
+    margin: 0;
+    padding: 0;
 }
 
+
+/* ========================================
+   操作ボタンのデザイン
+======================================== */
+
 button {
-    font-size: calc(3vh);
-    padding: 10px 20px;
+    font-family: inherit;
+    font-size: clamp(12px, 2.5vh, 28px);
+    line-height: 1.2;
+    font-weight: normal;
+
+    margin: 0;
+    padding: 4px 20px;
+
     background-color: #007bff;
     color: white;
     border: none;
-    border-radius: 10px;
+    border-radius: 6px;
+
     cursor: pointer;
-    margin: 5px;
-	box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1); /* Add shadow to buttons */
+    touch-action: manipulation;
 }
 
 button:hover {
-	background-color: #0056b3;
-    box-shadow: 0 6px 8px rgba(0, 0, 0, 0.15); /* Increase shadow on hover */
+    background-color: #0056b3;
 }
 
-button.undo, button.reset {
-    background-color: #000;
+button.undo,
+button.reset {
+    background-color: black;
 }
 
-button.undo:hover, button.reset:hover {
-    background-color: #333;
+button.undo:hover,
+button.reset:hover {
+    background-color: #333333;
 }
 
 button:last-of-type {
@@ -94,56 +187,4 @@ button:last-of-type {
 
 button:last-of-type:hover {
     background-color: #cc5040;
-}
-
-/* 画面全体のレイアウト */
-body {
-    height: 100dvh;
-    margin: 0;
-    padding: 5px 0;
-    box-sizing: border-box;
-    justify-content: space-between;
-}
-
-/* スコアボードを上下いっぱいに拡張 */
-.scoreboard {
-    flex: 1;
-    min-height: 0;
-    width: 98%;
-    padding: 5px;
-    margin-bottom: 0;
-    box-sizing: border-box;
-}
-
-/* 各チームの表示領域 */
-.team {
-    padding: 5px;
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-}
-
-/* チーム名の上下余白 */
-.team h2 {
-    margin: 0;
-}
-
-/* 得点表示の上下余白 */
-.team p {
-    margin: 0 !important;
-    flex: 1;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-}
-
-/* 操作ボタン周辺の余白 */
-.button-container {
-    margin-top: 5px;
-    flex-shrink: 0;
-}
-
-button {
-    margin: 2px;
-    padding: 5px 20px;
 }
