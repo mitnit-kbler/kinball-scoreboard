@@ -42,11 +42,12 @@ body {
 }
 
 #team-pink p, #team-grey p, #team-black p {
-    font-size: calc(35vh);
-    margin: 40px 0;
-	font-family: 'Arial Narrow', Tahoma, Arial, sans-serif;
-	font-weight: bold; 
-    letter-spacing: -5px; 
+    font-size: min(50vh, 23vw);
+    margin: 10px 0;
+    line-height: 1;
+    font-family: 'Arial Narrow', Tahoma, Arial, sans-serif;
+    font-weight: bold;
+    letter-spacing: -0.03em;
 }
 
 .team h2 {
