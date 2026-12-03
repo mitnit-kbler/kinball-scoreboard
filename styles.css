@@ -42,7 +42,7 @@ body {
 }
 
 #team-pink p, #team-grey p, #team-black p {
-    font-size: min(75vh, 30vw);
+    font-size: min(80vh, 30vw);
     margin: 0;
     line-height: 1;
     font-family: 'Arial Narrow', Tahoma, Arial, sans-serif;
