@@ -95,3 +95,55 @@ button:last-of-type {
 button:last-of-type:hover {
     background-color: #cc5040;
 }
+
+/* 画面全体のレイアウト */
+body {
+    height: 100dvh;
+    margin: 0;
+    padding: 5px 0;
+    box-sizing: border-box;
+    justify-content: space-between;
+}
+
+/* スコアボードを上下いっぱいに拡張 */
+.scoreboard {
+    flex: 1;
+    min-height: 0;
+    width: 98%;
+    padding: 5px;
+    margin-bottom: 0;
+    box-sizing: border-box;
+}
+
+/* 各チームの表示領域 */
+.team {
+    padding: 5px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+/* チーム名の上下余白 */
+.team h2 {
+    margin: 0;
+}
+
+/* 得点表示の上下余白 */
+.team p {
+    margin: 0 !important;
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* 操作ボタン周辺の余白 */
+.button-container {
+    margin-top: 5px;
+    flex-shrink: 0;
+}
+
+button {
+    margin: 2px;
+    padding: 5px 20px;
+}
